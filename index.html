@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>3D 打印耗材对比助手</title>
+    <meta name="description" content="本地可运行的 3D 打印耗材选型与参数对比工具。">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="tool-header" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Filament Compare</p>
+          <h1 id="page-title">3D 打印耗材对比助手</h1>
+          <p class="summary">按用途、设备能力和打印条件筛选材料，对比温度、强度、耐热、气味和价格区间。</p>
+        </div>
+        <div class="header-stats" aria-label="数据概览">
+          <span><strong id="total-count">0</strong> 种材料</span>
+          <span><strong id="selected-count">0</strong> 个对比</span>
+        </div>
+      </section>
+
+      <section class="control-panel" aria-label="筛选条件">
+        <label class="search-field">
+          <span>搜索</span>
+          <input id="search-input" type="search" placeholder="PLA、尼龙、户外、柔性..." autocomplete="off">
+        </label>
+
+        <div class="field-group">
+          <span>用途</span>
+          <div id="purpose-buttons" class="segmented" role="group" aria-label="用途筛选"></div>
+        </div>
+
+        <div class="field-group">
+          <span>设备条件</span>
+          <div class="device-grid">
+            <label class="toggle-line">
+              <input id="open-printer-only" type="checkbox">
+              <span>无封箱 / 开放式打印机</span>
+            </label>
+            <label>
+              <span>喷嘴最高温度</span>
+              <input id="nozzle-range" type="range" min="220" max="320" step="5" value="260">
+              <strong><span id="nozzle-value">260</span> C</strong>
+            </label>
+            <label>
+              <span>热床最高温度</span>
+              <input id="bed-range" type="range" min="50" max="120" step="5" value="110">
+              <strong><span id="bed-value">110</span> C</strong>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="recommendation-band" aria-labelledby="recommend-title">
+        <div>
+          <p class="eyebrow">Recommendation</p>
+          <h2 id="recommend-title">当前推荐</h2>
+        </div>
+        <div id="recommendation-list" class="recommendation-list"></div>
+      </section>
+
+      <section class="content-layout">
+        <div>
+          <div class="section-head">
+            <h2>材料列表</h2>
+            <span id="result-count" class="muted">0 个结果</span>
+          </div>
+          <div id="card-grid" class="card-grid" aria-live="polite"></div>
+        </div>
+
+        <aside class="compare-panel" aria-labelledby="compare-title">
+          <div class="section-head">
+            <h2 id="compare-title">横向对比</h2>
+            <button id="clear-selection" class="ghost-button" type="button">清空</button>
+          </div>
+          <p id="compare-tip" class="muted">选择 2-4 种材料开始对比。</p>
+          <div id="compare-table-wrap" class="compare-table-wrap"></div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="src/filaments.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
